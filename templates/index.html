@@ -2,15 +2,17 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>注文管理システム</title>
+    <title>備品貸出管理システム</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
 </head>
 <body>
-    <h1>注文管理システム</h1>
+    <h1>備品貸出管理システム</h1>
     <ul>
-      <li><a href="{{ url_for('user.list') }}">ユーザー（顧客）</a></li>
-      <li><a href="{{ url_for('product.list') }}">製品</a></li>
-      <li><a href="{{ url_for('order.list') }}">注文</a></li>
+      <li><a href="{{ url_for('student.list_students') }}">学生情報</a></li>
+      {# 備品・貸出が完成したらコメントを外す（関数名は担当者に合わせる）
+      <li><a href="{{ url_for('equipment.list_equipment') }}">備品情報</a></li>
+      <li><a href="{{ url_for('loan.list_loans') }}">貸出情報</a></li>
+      #}
     </ul>
 </body>
 </html>
