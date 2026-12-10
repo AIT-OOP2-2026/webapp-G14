@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>学生一覧</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('student.list_students') }}">学生一覧</a></li>
+    </ul>
+
+    <a href="{{ url_for('student.add_student') }}">新規学生登録</a>
+    <table>
+        <thead>
+            <tr>
+                <th>&nbsp;</th>
+                <th>学生ID</th>
+                <th>氏名</th>
+                <th>学年</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in items %}
+            <tr>
+                <td><a href="{{ url_for('student.edit_student', student_id=student.student_id) }}">編集</a></td>
+                <td>{{ student.student_id }}</td>
+                <td>{{ student.name }}</td>
+                <td>{{ student.grade }}年</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4">登録された学生はいません。</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
