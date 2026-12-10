@@ -1,10 +1,11 @@
-from .user import user_bp
+
+from .student import student_bp
 from .equipment import equipment_bp
-from .order import order_bp
+from .loan import loan_bp
 
 # Blueprintをリストとしてまとめる
 blueprints = [
-  user_bp,
-  equipment_bp,
-  order_bp
+    student_bp,
+    equipment_bp,
+    loan_bp
 ]
