@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>備品追加</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='base-style.css') }}">
+</head>
+<body>
+    <h1>新しい備品を追加</h1>
+    <ul class="breadcrumb">
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('equipment.list') }}">備品一覧</a></li>
+        <li>新規備品</li>
+    </ul>
+
+    <form action="{{ url_for('equipment.add') }}" method="post">
+        <label>id: <input type="number" name="id" required></label><br>
+        <label>備品名: <input type="text" name="name" required></label><br>
+        <label>数量: <input type="number" step="1" name="quantity" required></label><br>
+        <label>利用可能数: <input type="number" step="1" name="available" required></label><br>
+        <button type="submit">追加</button>
+    </form>
+</body>
+</html>
